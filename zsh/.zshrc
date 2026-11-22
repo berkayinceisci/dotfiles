@@ -143,6 +143,9 @@ source ~/.zsh/aliases.zsh
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 
+# hunk (terminal diff viewer; installed by ~/installation without editing shell files)
+export PATH="$HOME/.hunk/bin:$PATH"
+
 # Show the tmux session picker on interactive SSH logins (see
 # scripts/.local/scripts/tmux-connect). Pick an existing session or type a name
 # to create one -- no keybinding, it just appears.

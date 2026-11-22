@@ -1,0 +1,7 @@
+# Hunk (terminal diff viewer), stowed to ~/.config/hunk/config.toml.
+# Keys must stay above any [section] header: in TOML a key after a header belongs
+# to that section, and [diff] applies only to two-file comparisons.
+# Reference: https://hunk.dev/docs/reference/config/
+
+# Wrap long diff lines instead of scrolling right. `--no-wrap` overrides it per run.
+wrap_lines = true

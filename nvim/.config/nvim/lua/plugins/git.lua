@@ -1,50 +1,5 @@
 return {
 	{
-		"sindrets/diffview.nvim",
-		config = function()
-			-- Lua
-			local actions = require("diffview.actions")
-			require("diffview").setup({
-				keymaps = {
-					file_panel = {
-						{
-							"n",
-							"<c-u>",
-							actions.scroll_view(-0.25),
-							{ desc = "Scroll the view up" },
-						},
-						{
-							"n",
-							"<c-d>",
-							actions.scroll_view(0.25),
-							{ desc = "Scroll the view down" },
-						},
-					},
-					file_history_panel = {
-						{
-							"n",
-							"<c-u>",
-							actions.scroll_view(-0.25),
-							{ desc = "Scroll the view up" },
-						},
-						{
-							"n",
-							"<c-d>",
-							actions.scroll_view(0.25),
-							{ desc = "Scroll the view down" },
-						},
-					},
-				},
-			})
-			vim.keymap.set(
-				"n",
-				"<leader>gf",
-				"<CMD>DiffviewFileHistory %<CR>",
-				{ desc = "Open git history for the current file" }
-			)
-		end,
-	},
-	{
 		"lewis6991/gitsigns.nvim",
 		config = function()
 			require("gitsigns").setup({
