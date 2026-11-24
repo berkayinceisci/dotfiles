@@ -4,7 +4,6 @@ alias tmux="tmux -f ~/.config/tmux/tmux.conf"
 alias t="tmux"
 alias lgit="lazygit --use-config-dir ~/.config/lazygit/"
 alias ldoc="lazydocker"
-alias glow="glow -p"
 alias tldr='tldr -c'
 # Session logging is a Claude Code `Stop` hook now (~/.agents/hooks/log-session.sh),
 # not a launch wrapper — it runs no matter how claude starts (incl. the tmux
@@ -83,6 +82,26 @@ if [[ -e ~/.cargo/bin/bat ]]; then
     alias less="bat --paging=always"
     alias cat="bat -pp"
 fi
+
+# Table viewers: csvlens for CSV/TSV, markdown-reader (crate
+# markdown-tui-explorer) for markdown, where Enter opens a table at full width.
+if [[ -e ~/.cargo/bin/csvlens ]]; then
+    alias csv="csvlens"
+fi
+
+if [[ -e ~/.cargo/bin/markdown-reader ]]; then
+    alias mdr="markdown-reader"
+fi
+
+# View a table file with the viewer that fits its type.
+function tv {
+    case "$1" in
+        *.tsv) csvlens -t "$@" ;;
+        *.csv) csvlens "$@" ;;
+        *.md)  markdown-reader "$@" ;;
+        *)     echo "tv: no viewer for $1" >&2; return 1 ;;
+    esac
+}
 
 if [[ -e ~/.cargo/bin/zoxide ]] && [[ $- == *i* ]]; then
     eval "$(zoxide init zsh)"
