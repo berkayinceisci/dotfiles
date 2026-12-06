@@ -1,17 +1,19 @@
 ---
 name: paper-writing
-description: Write, rewrite, tighten, or review systems-paper prose (abstract, introduction, design, evaluation, captions, contribution lists, related work, limitations, rebuttals and shepherd responses) so it reads as a human expert's argument rather than LLM output. Distilled from the lab's own paper-polish commits and reviewer feedback. Use whenever drafting or editing LaTeX paper text, writing captions or headings, answering reviewers, or asked to "polish", "tighten", "humanize", "de-jargon", or "make it sound less like AI".
+description: Write, rewrite, tighten, or review systems-paper prose (abstract, introduction, design, evaluation, captions, contribution lists, related work, limitations, rebuttals and shepherd responses) so it reads as a human expert's argument rather than LLM output. Use whenever drafting or editing LaTeX paper text, writing captions or headings, answering reviewers, or asked to "polish", "tighten", "humanize", "de-jargon", or "make it sound less like AI".
 ---
 
 # Paper writing
 
 Making a draft sound human here means making it more literal, with named
 mechanisms, measured quantities, and plain declarative sentences. A casual
-tone is a different goal. The common LLM words (Notably, leverage, robust) are
-the easy part, and the word list covers them. The harder problems are
-metaphor presented as insight, "X, not Y" appositives, roadmap and
-self-commentary sentences, lab-internal vocabulary, intensifier adverbs,
-slogan headings, and claims that go beyond the evidence.
+tone is a different goal. The aim is to remove performance, meaning
+cleverness, drama, hedging ritual, and scaffolding. A draft free of the
+standard LLM words can still fail every rule below. The common LLM words (Notably,
+leverage, robust) are the easy part, and the word list covers them. The
+harder problems are metaphor presented as insight, "X, not Y" appositives,
+roadmap and self-commentary sentences, lab-internal vocabulary, intensifier
+adverbs, slogan headings, and claims that go beyond the evidence.
 
 These are the lab's editorial preferences for systems papers. They do not
 detect AI authorship. Venue rules, the template, and the paper's established
@@ -19,11 +21,20 @@ conventions take precedence over them.
 
 Read `references/wordlist.md` before a sentence-level pass and
 `references/structure.md` before a structural one.
-`references/transformations.md` holds worked before/after examples, and
-`references/reviewer-lessons.md` holds what reviewers and shepherds objected
-to. The reference files also record where each rule came from. Look there
-when a rule seems wrong for the case at hand. `scripts/prose-lint.sh` runs the
-word-level checks.
+`references/transformations.md` holds worked before/after examples.
+`references/structure.md` also records what reviewers objected to and how to
+answer them. Read its sections on rebuttals and on what prose can and cannot
+fix before writing a rebuttal or a revision response.
+`scripts/prose-lint.sh` runs the word-level checks.
+
+A rule marked "(one source)" rests on a single paper's or reviewer's
+preference. A rule marked "(heuristic)" comes from general writing guidance
+and not from the papers. Give both less weight when they conflict with what
+the paper needs. An unmarked rule recurred across papers or was adopted by
+the authors as a rule.
+
+When an unmarked rule seems wrong for the case, read its reason in the
+reference files. If the reason does not apply, the governing rule decides.
 
 ## Which rule wins
 
@@ -83,14 +94,16 @@ Each rule has one example here. The reference files hold many more.
 
 2. **No slogans, no aphorisms, no staged dialogue.** Headings, caption titles,
    run-in bold leads, and paragraph openers are noun phrases that name what is
-   shown or done. "One Load, Three Costs" became a descriptive title, and
-   "Charge the Execution That Pays" became "Accounting for the Whole
-   Execution". "Three Ways a Write Path Fails" became "Occupancy, Service, and
-   Dependency Limits". Delete fragments like "Same policy, same direction,
-   opposite signs." and two-sentence reversals like "The device is not slower
-   on the fabric. It is emptier." Delete rhetorical questions, one-word
-   answers ("It can."), and staged objections ("True, and on a zoned drive
-   nobody needs to").
+   shown or done. Papers differ on whether a run-in lead is a topical noun
+   phrase or the paragraph's claim as a full sentence. Pick one form per
+   paper, and never use a slogan or a fragment. "One Load, Three Costs"
+   became a descriptive title, and "Charge the Execution That Pays" became
+   "Accounting for the Whole Execution". "Three Ways a Write Path Fails"
+   became "Occupancy, Service, and Dependency Limits". Delete fragments like
+   "Same policy, same direction, opposite signs." and two-sentence reversals
+   like "The device is not slower on the fabric. It is emptier." Delete
+   rhetorical questions, one-word answers ("It can."), and staged objections
+   ("True, and on a zoned drive nobody needs to").
 
 3. **Delete scaffolding.** This covers roadmap sentences that restate nearby
    headings ("Section 4 develops these four components."), topic sentences
@@ -105,22 +118,23 @@ Each rule has one example here. The reference files hold many more.
 
 4. **Cut the negative-parallelism habit.** This covers ", not X" appositives,
    "X rather than Y", "not X but Y", and defensive negations ("a fit, not a
-   prediction", "we claim no novelty for this"). State what the thing is, and
-   state separately what was not run. Allow at most one such line per paper as
-   a deliberate signature ("a witness, not an oracle"). Use "rather than" at
-   most once per section. Cleft reveals ("What fails is", "The reason is
-   that", "It is the X that") and matched openers in adjacent bullets or
-   sentences belong to the same family. Keep a contrast only when the negated
-   half is the mistake a reader would otherwise make. Wordlist section 4a has
-   examples.
+   prediction", "we claim no novelty for this"). It is the most frequent
+   pattern in these drafts, so check for it first. State what the thing is,
+   and state separately what was not run. Allow at most one such line per
+   paper as a deliberate signature ("a witness, not an oracle"). Use "rather
+   than" at most once per section. Cleft reveals ("What fails is", "The
+   reason is that", "It is the X that") and matched openers in adjacent
+   bullets or sentences belong to the same family (heuristic). Keep a
+   contrast only when the negated half is the mistake a reader would
+   otherwise make. Wordlist section 4a has examples.
 
 5. **Strip intensifiers and hedge adverbs.** These include actually, exactly,
    genuinely, merely, essentially, precisely, quietly, simply, nevertheless,
    more importantly, vastly, just, explicitly, especially, accurately,
    completely, fundamentally, easily, seamlessly, by design, crucially,
    significantly, clearly, central, and critical. "sufficiently cache-elastic
-   to exploit" became "able to exploit". The lint script also carries Matt
-   Might's weasel-word list.
+   to exploit" became "able to exploit". The lint script also carries a
+   standard weasel-word list.
 
 6. **Connectives: subordinate less, coordinate more.** "Since X, Y" and
    "Because X, Y" become "X, so Y". "While X, Y" becomes "X, but Y". Drop
@@ -177,10 +191,12 @@ Each rule has one example here. The reference files hold many more.
    outranks tightening. Keep every number when polishing. When drafting, add a
    number only when it traces to a named source, and mark any other with
    `[[TODO: need source]]`.
+   - When a table is cut down, its numbers move into the prose.
    - Write plain digits, with no "~" and no "about" before an exact figure.
-   - Ratios and speedups take at most two significant digits ("4x" not
-     "4.0x", "1.3x"). Measured values keep the precision the evidence
-     supports, and exact counts and identifiers are never rounded.
+   - Ratios and speedups take at most two significant digits (one source),
+     so "4.0x" becomes "4x" and "1.3x" stays. Measured values keep the
+     precision the evidence supports, and exact counts and identifiers are
+     never rounded.
    - Use one metric per comparison and name the denominator ("in 39 of 42
      calibration cells", "NAND-read bytes are 94.6% of its CXL-read bytes").
    - Counts replace "mostly" and "some" ("372 of 382 application points").
@@ -250,13 +266,13 @@ Each rule has one example here. The reference files hold many more.
 13. **Tense, person, and typography follow the paper.** Use the present tense
     for the design, the method, the results, and what a figure shows ("we run
     each experiment at least three times"). The past tense fits one completed
-    observation ("we measured 7.7M promotions under PACT"), though this
-    convention rests on little evidence. "We" is the authors, and the system is
-    "it" or its name. Papers differ on unit spacing and on KB versus KiB.
-    Follow the template and the forms the paper already uses, and make them
-    consistent within the paper. Check what a unit means before changing its
-    notation. The checklist is in `references/structure.md`, in the section
-    "Tense, person, and typography".
+    observation, as in "we measured 7.7M promotions under Baseline X"
+    (one source). "We" is the authors, and the system is "it" or its name.
+    Papers differ on unit spacing and on KB versus KiB. Follow the template
+    and the forms the paper already uses, and make them consistent within the
+    paper. Check what a unit means before changing its notation. The
+    checklist is in `references/structure.md`, in the section "Tense, person,
+    and typography".
 
 ## Structural rules in brief
 
@@ -382,9 +398,10 @@ reintroduce them.
 
 ## Revising this skill
 
-Keep provenance in the reference files. This file states the rules, with
-short examples and no citations, and marks a rule "(heuristic)" when the
-papers give it no direct evidence.
+Every file in the skill states rules, reasons, and examples with no source
+attribution. The repo is public, so paper names, venues, commit hashes,
+reviewer quotes, and labels standing in for them stay out. Use the "(one
+source)" and "(heuristic)" markers to say how strong a rule is.
 
 Agents imitate the prose of their instructions, so this file follows its own
 rules outside quoted examples. After a revision, lint the skill and run the
