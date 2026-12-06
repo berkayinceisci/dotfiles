@@ -1,4 +1,6 @@
 fixture.tex:5:The result is very large. [weasel]
+fixture.tex:53:The very large and very slow cache is very full. [weasel]
+fixture.tex:65:Hit rates reach 50\% on very hot pages. \\ [weasel]
 fixture.tex:7:The latency was measured on the target host. [passive]
 fixture.tex:46:The lock is held. This, in turn, causes a stall. [passive]
 fixture.tex:50:\item contains() would not be read-only anymore. [passive]
@@ -17,20 +19,24 @@ fixture.tex:29:Why does the queue fill? The device stalls. [question]
 fixture.tex:31:The cache itself works: the device reports a hit. [colon]
 fixture.tex:33:The first clause ends here; the second begins. [semicolon]
 fixture.tex:35:Latency ranges from 16 to 45 ms in our runs. [range]
+fixture.tex:55:Reads take 16 ms to 45 ms, writes take 15 us to 30 us, and scans take 2s to 4s. [range]
 fixture.tex:39: The sentence after the comment. [incomment]
+fixture.tex:63: The sentence after the block. [incomment]
 fixture.tex: 45 words: The policy samples records at a fixed period and ranks pages by their stall time over a sliding window and then promotes [longsent]
 fixture.tex:43:The buffer drains slowly. This means the writer waits. [vaguethis]
 fixture.tex:46:The lock is held. This, in turn, causes a stall. [vaguethis]
 fixture.tex: items: \item contains() would not be wait-free anymore. / \item contains() would not be read-only anymore. [twins]
-== summary (hits per category across 1 file(s))
-weasel     1
+fixture.md:10:The queue fills---the device stalls. [emdash]
+fixture.md:8:The policy hits a wall under load. [metaphor]
+== summary (hits per category across 2 file(s))
+weasel     5
 passive    3
 opener     1
 negpar     1
 cleft      1
-emdash     1
-middot     1
-metaphor   1
+emdash     2
+middot     2
+metaphor   2
 jargon     1
 hype       2
 slop       1
@@ -38,8 +44,8 @@ figshows   1
 question   1
 colon      1
 semicolon  1
-range      1
-incomment  1
+range      4
+incomment  2
 longsent   1
 vaguethis  2
 twins      1

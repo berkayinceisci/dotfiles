@@ -8,8 +8,8 @@
 #   -c  restrict to the listed categories (default: all)
 #
 # Categories:
-#   weasel       Matt Might weasel words and the intensifier/hedge adverbs
-#   passive      passive voice (Might's regex)
+#   weasel       standard weasel words and the intensifier/hedge adverbs
+#   passive      passive voice (a standard pattern)
 #   opener       sentence openers that announce instead of state
 #   negpar       negative parallelism: ", not X", "rather than", "not X but Y"
 #   cleft        reveal constructions: "What fails is", "The reason is that",
@@ -18,6 +18,7 @@
 #   middot       a middle dot or bullet used as a separator between words
 #                (U+00B7, U+2022, \textperiodcentered, $\cdot$ between words)
 #   metaphor     the metaphor families the polish passes removed
+#                ("wall-clock" is literal and skipped)
 #   jargon       lab-internal vocabulary (arm, campaign, cell, probe, ...)
 #   hype         novelty and over-claim words, absolutes
 #   slop         standard LLM tells never allowed in the papers
@@ -25,9 +26,11 @@
 #   question     rhetorical questions in prose
 #   colon        mid-sentence explanatory colons (lowercase continuation)
 #   semicolon    semicolons joining clauses in prose
-#   range        numeric ranges written "N to M" instead of "N--M"
-#   Placement of "only" needs a manual meaning check; no regex category.
-#   incomment    a LaTeX comment line inside a paragraph (next line is body text)
+#   range        numeric ranges written "N to M" instead of "N--M", with or
+#                without units ("16 to 45 ms", "16 ms to 45 ms", "15us to 30us")
+#   incomment    a LaTeX comment block inside a paragraph (body text on both
+#                sides, no blank line between); a block above a paragraph
+#                is allowed
 #   longsent     sentences over 40 words
 #   vaguethis    a sentence opening "This" or "These" plus a verb, matched
 #                case-sensitively; name the referent when the previous
@@ -35,10 +38,12 @@
 #   twins        adjacent \item lines, or consecutive sentences, that open with
 #                the same three words (matched openers)
 #
-# Every hit is a prompt for a human read, not a verdict. Each match prints as
-# file:line: matched text. LaTeX comments are stripped before matching.
+# Every hit is a prompt for a human read, not a verdict. Each matching line
+# prints once as file:line:matched text, with every match on the line in
+# context; the summary counts every match. LaTeX comments and YAML front
+# matter at the top of a file are stripped before matching.
 #
-# Lists come from Matt Might's weasel-word and passive-voice scripts,
+# Lists come from a standard weasel-word list and passive-voice pattern,
 # and from the polish diffs of the lab's papers.
 
 set -euo pipefail
@@ -82,7 +87,8 @@ emdash='---|—'
 
 middot='·|•|\\textperiodcentered|\\textbullet|[a-zA-Z)}] *\$\\cdot\$ *[a-zA-Z({]'
 
-metaphor='\b(walls?|prices?|priced|pricing|tax(es)?|levers?|subsid(y|ies)|gifts?|currenc(y|ies)|bills?|bargains?|purchases?|bets?|meters?|crowds?|funnels?|starv(e|es|ed|ing|ation)|bridges?|patchwork|emptier|quietly|silently|pulled|buys|wants? the|trusts? no|visually appealing|beyond the reach|turns? out to be|harder than it looks|all along|the elephant|double-edged|silver bullet|low-hanging)\b'
+# "wall" matches unless it opens "wall-clock" (grep -E has no lookahead)
+metaphor='\bwall\b($|[^-]|-[^c]|-c[^l])|\b(walls|prices?|priced|pricing|tax(es)?|levers?|subsid(y|ies)|gifts?|currenc(y|ies)|bills?|bargains?|purchases?|bets?|meters?|crowds?|funnels?|starv(e|es|ed|ing|ation)|bridges?|patchwork|emptier|quietly|silently|pulled|buys|wants? the|trusts? no|visually appealing|beyond the reach|turns? out to be|harder than it looks|all along|the elephant|double-edged|silver bullet|low-hanging)\b'
 
 jargon='\b(arms?|campaigns?|cells?|probes?|interventions?|workers?|census|process blocks?|block-to-block|bears? on|bearing on|gated?|gating|fixed (the|in|by) |fixes the|retained (record|cells?)|surviving record|proxy falsification|pooling|churn|Device truth|Channel [A-C]|gmean|three-arm|Finding #?[0-9]|Challenge [0-9])\b'
 
@@ -103,12 +109,10 @@ colon='[a-z0-9)}%]: +[a-z$]'
 semicolon='[a-z0-9)}%]; +[a-z\\$]'
 
 # a numeric range spelled with "to" (digits, labels like H1 or P5, or number
-# words on both sides);
+# words on both sides); a unit may follow either number, attached, after a
+# thin space, or after a space ("16 ms to 45 ms");
 # "from N to M" along an axis is a judgment call, review by hand
-range='\b([A-Z]{0,2}[0-9]+(\.[0-9]+)?|one|two|three|four|five|six|eight|ten|twelve|sixteen)(\\,)?[A-Za-z%$\\]* to ([A-Z]{0,2}[0-9]+(\.[0-9]+)?|one|two|three|four|five|six|eight|ten|twelve|sixteen|thirty|sixty)\b'
-
-# "only" placement is reviewed manually: requests only, recovers only,
-# is only, and can only can all express the intended restriction clearly.
+range='\b([A-Z]{0,2}[0-9]+(\.[0-9]+)?|one|two|three|four|five|six|eight|ten|twelve|sixteen)((\\,| )?[A-Za-z%$\\]+)? to ([A-Z]{0,2}[0-9]+(\.[0-9]+)?|(one|two|three|four|five|six|eight|ten|twelve|sixteen|thirty|sixty)\b)'
 
 vaguethis='(^|[.!?] +)(This|These)(,? (also|in turn|then|therefore|again|alone),?)? (is|was|are|were|shows?|means?|makes?|allows?|lets|leads?|explains?|suggests?|implies|causes?|gives?|matters|happens|helps|enables?|reduces?|increases?)\b'
 
@@ -135,7 +139,9 @@ get_count() {
 record() {
   local cat="$1" file="$2" sep="$3" out="$4" line n
   [[ -n "$out" ]] || return 0
-  n=$(printf '%s\n' "$out" | wc -l)
+  # an optional fifth argument is the match count; by default each output
+  # line is one hit
+  n="${5:-$(printf '%s\n' "$out" | wc -l)}"
   add_count "$cat" "$n"
   if [[ $summary -eq 0 ]]; then
     while IFS= read -r line; do
@@ -168,30 +174,64 @@ split_sentences() {
 
 strip_tex() {
   # drop NUL bytes (a shell variable cannot hold them), then full-line and
-  # trailing comments, keeping escaped percent signs
-  tr -d '\000' < "$1" | sed -e 's/^%.*$//' -e 's/\([^\\]\)%.*$/\1/'
+  # trailing comments. A % starts a comment after an even number of
+  # backslashes (none, or an escaped backslash as in \\%); an escaped
+  # percent sign (\%) stays text. YAML front matter (a "---" line that opens
+  # the file through the next "---" line) is blanked so no category reads
+  # it; without a closing "---" nothing is blanked. Line numbers stay the
+  # same.
+  tr -d '\000' < "$1" | sed -E -e 's/(^|[^\\])((\\\\)*)%.*$/\1\2/' |
+    awk 'NR == 1 && $0 == "---" { fm = 1; n = 1; buf[1] = $0; next }
+         fm { buf[++n] = $0
+              if ($0 == "---") { for (i = 1; i <= n; i++) print ""; fm = 0 }
+              next }
+         { print }
+         END { if (fm) for (i = 1; i <= n; i++) print buf[i] }'
 }
 
-# a full-line comment whose next line is body text sits inside a paragraph;
-# one rewrap can pull the following sentence onto the comment line
+# a block of full-line comments with body text right above and right below
+# it (no blank line on either side) sits inside a paragraph; one rewrap can
+# pull the following sentence onto the comment line. A comment block above a
+# paragraph is allowed and not reported. The hit is the line after the block.
 in_paragraph_comments() {
   local file="$1" out
   log "category=incomment file=$file"
   # only body text counts: a line opening with a letter, digit, quote or math,
   # not a macro line (\section, \usepackage, \item) or a blank line
-  out="$(awk 'prev ~ /^[[:space:]]*%/ && $0 ~ /^[[:space:]]*[A-Za-z0-9`$(]/ {print NR": "$0} {prev=$0}' "$file")"
+  out="$(awk '
+    function body(l) { return l ~ /^[[:space:]]*[A-Za-z0-9`$(]/ }
+    /^[[:space:]]*%/ {
+      if (!incom) { incom = 1; before = body(prev) }
+      prev = $0; next
+    }
+    {
+      if (incom && before && body($0)) print NR": "$0
+      incom = 0; prev = $0
+    }' "$file")"
   record incomment "$file" ":" "$out"
 }
 
 # $stripped holds the current file with comments removed (see the main loop)
 run_grep() {
-  local cat="$1" pat="$2" file="$3" opts="-inoE" out rc
+  local cat="$1" pat="$2" file="$3" opts="-inoE" out rc n
   if [[ "${4:-}" == "case" ]]; then opts="-noE"; fi
   log "category=$cat file=$file opts=$opts pattern=$pat"
   # grep exits 1 when nothing matches, which is a result. Any other non-zero
   # status (a bad pattern, a read error) is an error and stops the run.
   if out="$(printf '%s\n' "$stripped" | grep "$opts" ".{0,40}($pat).{0,40}")"; then
-    record "$cat" "$file" ":" "$out"
+    # the 40-character context can swallow a neighboring hit, so count with
+    # a second -o pass on the bare pattern (grep -c would count lines)
+    # shellcheck disable=SC2126
+    n="$(printf '%s\n' "$stripped" | grep "${opts/n/}" -e "$pat" | wc -l)"
+    # print each matching line once, joining its excerpts with " ... "
+    out="$(printf '%s\n' "$out" | awk '{
+      i = index($0, ":"); ln = substr($0, 1, i - 1); t = substr($0, i + 1)
+      if (ln == pl) { acc = acc " ... " t; next }
+      if (pl != "") print pl ":" acc
+      pl = ln; acc = t
+    } END { if (pl != "") print pl ":" acc }')"
+    log "category=$cat file=$file matches=$n"
+    record "$cat" "$file" ":" "$out" "$n"
   else
     rc=$?
     if [[ $rc -ne 1 ]]; then

@@ -7,7 +7,7 @@ description: Write, rewrite, tighten, or review systems-paper prose (abstract, i
 
 Making a draft sound human here means making it more literal, with named
 mechanisms, measured quantities, and plain declarative sentences. A casual
-tone is a different goal. The aim is to remove performance, meaning
+tone is a different goal. The aim is to remove theatrical phrasing, meaning
 cleverness, drama, hedging ritual, and scaffolding. A draft free of the
 standard LLM words can still fail every rule below. The common LLM words (Notably,
 leverage, robust) are the easy part, and the word list covers them. The
@@ -38,6 +38,7 @@ reference files. If the reason does not apply, the governing rule decides.
 
 ## Which rule wins
 
+0. Venue rules and the template.
 1. The hard constraints below, and the bans on new em dashes, middle-dot
    separators, and the section 8 words in `references/wordlist.md`. These
    always apply.
@@ -46,7 +47,7 @@ reference files. If the reason does not apply, the governing rule decides.
 4. The quotas inside the rules ("at most one per section").
 5. Lint hits.
 
-## The governing rule: meaning first
+## The governing rule
 
 The numbered rules are prompts to reread a sentence. They do not order a
 rewrite of a sentence that already works. The hard constraints are different,
@@ -59,9 +60,12 @@ states it more plainly. Keeping the information does not require keeping the
 wording.
 
 - A contrast stays when its negated half is the mistake a reader would
-  otherwise make. In "only guarantees that A gets the lock, not that pred is
-  still in the list", the second half is the content. In "because it is
-  simpler, not because it is needed", the second half adds nothing.
+  otherwise make, or when it distinguishes correctness, purpose, or
+  comparable cases. In "only guarantees that A gets the lock, not that pred
+  is still in the list", the second half is the content. When the contrast
+  is only a pose, state each fact plainly and keep the information. "because
+  it is simpler, not because it is needed" becomes "for simplicity. The lock
+  is not required for correctness."
 - A technical term stays when it names a real distinction in this paper, even
   if a list below flags the word. Examples are "worker" in a thread-pool
   design, "significantly" after a statistical test, and "exactly" for an exact
@@ -90,13 +94,17 @@ Each rule has one example here. The reference files hold many more.
    currencies" became "three separable costs". "The BG has to want the ways
    back" became "The BG must benefit from returned ways". Banned metaphor
    families are wall, price, tax, lever, subsidy, gift, currency, bill,
-   bargain, purchase, bet, meter, crowd, funnel, and starve.
+   bargain, purchase, bet, meter, crowd, funnel, and starve. A literal use or
+   an established term stays. Price, bill, bridge, wall, tax, and meter can be
+   literal in a cost, networking, PCIe, or memory paper, and "wall-clock" is
+   literal.
 
 2. **No slogans, no aphorisms, no staged dialogue.** Headings, caption titles,
-   run-in bold leads, and paragraph openers are noun phrases that name what is
-   shown or done. Papers differ on whether a run-in lead is a topical noun
-   phrase or the paragraph's claim as a full sentence. Pick one form per
-   paper, and never use a slogan or a fragment. "One Load, Three Costs"
+   and run-in bold leads name the topic, as noun phrases that say what is
+   shown or done. Some papers instead make a run-in lead the paragraph's
+   claim as a full sentence. Pick one form per paper, and never use a slogan
+   or a fragment. A paragraph usually opens with a complete sentence that
+   states its claim. "One Load, Three Costs"
    became a descriptive title, and "Charge the Execution That Pays" became
    "Accounting for the Whole Execution". "Three Ways a Write Path Fails"
    became "Occupancy, Service, and Dependency Limits". Delete fragments like
@@ -106,11 +114,13 @@ Each rule has one example here. The reference files hold many more.
    ("True, and on a zoned drive nobody needs to").
 
 3. **Delete scaffolding.** This covers roadmap sentences that restate nearby
-   headings ("Section 4 develops these four components."), topic sentences
-   that restate the paragraph after them ("GAPBS shows the favorable case"),
-   paragraph-final restatements, and meta-announcements ("These controls
-   answer different design questions.", "The contrast completes the
-   intervention argument."). It also covers insight scaffolding. "However, the
+   headings ("Section 4 develops these four components."), announcements that
+   only promise what follows ("These controls answer different design
+   questions.", "The contrast completes the intervention argument."), and
+   closing sentences that only repeat the paragraph. Keep a topic sentence
+   when the sentences after it support it. Cut a first sentence that only
+   labels the paragraph ("GAPBS shows the favorable case"). It also covers
+   insight scaffolding. "However, the
    sweep yields two critical insights." became "Two results from the sweep
    guide the policy." An announcement survives only when its items follow
    immediately in the same paragraph ("Two consequences follow." then the two
@@ -120,27 +130,31 @@ Each rule has one example here. The reference files hold many more.
    "X rather than Y", "not X but Y", and defensive negations ("a fit, not a
    prediction", "we claim no novelty for this"). It is the most frequent
    pattern in these drafts, so check for it first. State what the thing is,
-   and state separately what was not run. Allow at most one such line per
-   paper as a deliberate signature ("a witness, not an oracle"). Use "rather
-   than" at most once per section. Cleft reveals ("What fails is", "The
-   reason is that", "It is the X that") and matched openers in adjacent
-   bullets or sentences belong to the same family (heuristic). Keep a
-   contrast only when the negated half is the mistake a reader would
-   otherwise make. Wordlist section 4a has examples.
+   and state separately what was not run. Use "rather than" at most once per
+   section. Cleft reveals ("What fails is", "The reason is that", "It is the
+   X that") and matched openers in adjacent bullets or sentences belong to
+   the same family (heuristic). Keep a contrast or a parallel form when it
+   distinguishes correctness, purpose, or comparable cases, or when the
+   negated half is the mistake a reader would otherwise make. Remove
+   ornamental repetition wherever it occurs. Wordlist section 4a has
+   examples.
 
-5. **Strip intensifiers and hedge adverbs.** These include actually, exactly,
-   genuinely, merely, essentially, precisely, quietly, simply, nevertheless,
-   more importantly, vastly, just, explicitly, especially, accurately,
-   completely, fundamentally, easily, seamlessly, by design, crucially,
-   significantly, clearly, central, and critical. "sufficiently cache-elastic
-   to exploit" became "able to exploit". The lint script also carries a
-   standard weasel-word list.
+5. **Strip intensifiers and hedge adverbs.** Examples are actually,
+   genuinely, merely, and seamlessly. "sufficiently cache-elastic to exploit"
+   became "able to exploit". Critical, central, just, and explicitly count
+   only in their filler senses ("critical insights", "the central
+   challenge"), so critical path, just-in-time, and explicit synchronization
+   stay. The full list is in section 2 of `references/wordlist.md`, and the
+   lint script also carries a standard weasel-word list.
 
-6. **Connectives: subordinate less, coordinate more.** "Since X, Y" and
-   "Because X, Y" become "X, so Y". "While X, Y" becomes "X, but Y". Drop
-   sentence-initial "Thus,", "Consequently,", "However,", "Together,",
-   "Overall,", and "In sum", or move them mid-sentence ("therefore" after the
-   verb). Rule 11 covers punctuation that does the same joining work.
+6. **Connectives.** First identify the relationship the connective states.
+   Change or drop it only when that relationship stays explicit. "Since X,
+   Y" and "Because X, Y" can become "X, so Y", and "While X, Y" can become
+   "X, but Y". "Since" and "while" stay when they mean time or simultaneity.
+   Sentence-initial "Thus,", "Consequently,", "However,", "Together,",
+   "Overall,", and "In sum" can be dropped or moved mid-sentence ("therefore"
+   after the verb) when the relationship stays clear. Rule 11 covers
+   punctuation that does the same joining work.
 
 7. **Verbs carry the sentence.** Restore verbs from nominalizations.
    "Repeated use must repay these preparation costs" became "Reordering should
@@ -157,65 +171,55 @@ Each rule has one example here. The reference files hold many more.
    "lookahead reads" parse as a plural noun. "the lookahead reads the
    identifier of a neighbor several edges further along the list and requests
    that neighbor's value before the loop reaches it" leaves nothing open.
-   Prefer "only" before the main verb, and move it there during editing unless
-   that changes the intended meaning or introduces ambiguity.
 
-8. **Replace lab vocabulary by sense, not by substitution.** arm becomes
+8. **Replace lab vocabulary by sense.** arm becomes
    control, build, configuration, or run. campaign becomes experiment or runs.
    cell becomes the allocator-workload combination, probe becomes experiment
    or test, intervention becomes optimization or change, worker becomes
    thread, census becomes count, and wall becomes throughput limit. Channel
    A/B/C becomes the named things, and a machine hostname becomes the target
    host or the initiator. A reader cannot tell whether a campaign is one run or
-   six months.
-   Define every term at first use, and add a terms table when more than a
-   handful recur. Never presuppose an entity the reader has not met ("the two
-   drives" before the setup). Keep one vocabulary throughout. Pick service or
-   delivery, pooling or global MLP, and use it everywhere, including the
-   title. The primary metric gets one name, defined once in the method section
-   as what is timed ("traversal time, the wall-clock time of one kernel
-   invocation on a loaded graph"). "elapsed time", "runtime", and "traversal
-   time" for the same quantity is three names.
-   Define a literature term the reader may not share ("lead time",
-   "criticality", "hotness") in the sentence that first uses it, or replace it
-   with the plain description ("issue the request early enough that the data
-   arrive before the program needs them"). A term the author cannot paraphrase
-   in one clause is not understood well enough to use. A proposal introduces
-   no technique it does not need to state its hypotheses. If "sampled latency"
-   or "scan-suppressed" appears in a hypothesis, either the hypothesis is
-   about the method, which belongs in the plan, or the term leaked from the
-   lab's own vocabulary. Replacement is by sense, so a listed word that carries
-   a technical meaning in this paper stays and gets defined.
+   six months. Replacement is by sense, so a listed word that carries a
+   technical meaning in this paper stays and gets defined. Terms tables,
+   metric names, literature terms, and terms in proposals are covered in the
+   "Terms" section of `references/structure.md`.
 
 9. **Keep every number, and make each say what it measures.** Fidelity
-   outranks tightening. Keep every number when polishing. When drafting, add a
-   number only when it traces to a named source, and mark any other with
+   outranks tightening. During polishing, keep every number and caveat, and
+   flag a number that does not trace to a source. When drafting, add a number
+   only when it traces to a named source, and mark any other with
    `[[TODO: need source]]`.
-   - When a table is cut down, its numbers move into the prose.
+   - When space is short, cut a redundant example or float first and move its
+     numbers into the text. Remove evidence only when the brief authorizes
+     cuts or the authors approve the specific removal.
    - Write plain digits, with no "~" and no "about" before an exact figure.
-   - Ratios and speedups take at most two significant digits (one source),
-     so "4.0x" becomes "4x" and "1.3x" stays. Measured values keep the
-     precision the evidence supports, and exact counts and identifiers are
-     never rounded.
-   - Use one metric per comparison and name the denominator ("in 39 of 42
-     calibration cells", "NAND-read bytes are 94.6% of its CXL-read bytes").
-   - Counts replace "mostly" and "some" ("372 of 382 application points").
-   - A human-scale phrase can replace false precision ("one in 8,000",
-     "essentially zero" for 0.0000152). Round a measured value, or replace it
-     with such a phrase, only when the authors have approved it. Otherwise
-     propose the change in the report and leave the number in place.
-   - Numbers appear as parenthetical support after the claim. They are not
-     the claim. Headline results are speedups against a named baseline.
+   - Drop a trailing zero the variance does not support ("4.0x" becomes
+     "4x"). Propose any other rounding in the report (one source). Measured
+     values keep the precision the evidence supports, and exact counts and
+     identifiers are never rounded.
+   - Use one metric per comparison and name the denominator ("in 37 of 41
+     calibration cells", "NAND-read bytes are 93.8% of its CXL-read bytes").
+   - Counts replace "mostly" and "some" ("361 of 374 application points").
+   - A human-scale phrase can replace false precision ("one in 9,000").
+     "Essentially zero" or "negligible" for a value such as 0.0000171 needs a
+     stated criterion or scale. Round a measured value, or replace it with
+     such a phrase, only when the authors have approved it. Otherwise propose
+     the change in the report and leave the number in place.
+   - Numbers support the claim and are not its subject. Put them inline or in
+     parentheses, whichever reads better. Headline results report the paper's
+     primary metric (speedup, latency, tail latency, energy) against a named
+     baseline.
    - Numeric ranges take an en dash ("16--45 ms", "8--64 GiB"), never "16 to
      45 ms". "from 5.6 to 13.2" stays only for a change along an axis.
 
-10. **Claims calibrated to evidence, caveats kept.** Use causal verbs only for
-    controlled interventions. Choose "shows", "establishes", "demonstrates",
+10. **Claims and evidence.** Match a causal claim to experimental controls,
+    formal reasoning, or verified mechanism evidence. Choose "shows", "establishes", "demonstrates",
     "is consistent with", or "we infer" by the claim's scope, the controls,
     the uncertainty, and the alternative explanations left open. Run count
     alone does not decide it. Repeated runs of an uncontrolled comparison
     still only suggest, and one careful measurement can show a narrow fact.
-    Upgrade the verb when the evidence lands.
+    A wording pass never strengthens a claim. When new evidence supports the
+    claim, a stronger verb is a separate revision, reported as such.
     Put the caveat in the same sentence as the claim or the next one. Never
     move it to a separate disclaimer paragraph, and never repeat it three
     times. Use one hedge per claim. Search for unsupported absolutes such as
@@ -226,10 +230,11 @@ Each rule has one example here. The reference files hold many more.
     Saying "we do not claim" is no argument. Do not enter novelty contests the
     paper does not need to win.
 
-11. **Punctuation does not do the joining.** A recurring mid-sentence colon
+11. **Colons, semicolons, dashes, and dots.** A recurring mid-sentence colon
     that introduces an explanation ("The cache itself works: the device
     reports") hides how the two halves relate. Keep a colon before a list or a
-    definition, at most one per paragraph, and none in the abstract. Otherwise
+    definition, at most one per paragraph, and none in the abstract. Caption
+    legends may use "key: meaning" pairs. Otherwise
     end the sentence, or join the halves with ", so" or "because". A semicolon
     between two clauses does the same work and is rationed the same way. Two
     short sentences are clearer than one spliced sentence. Do not add em
@@ -238,18 +243,13 @@ Each rule has one example here. The reference files hold many more.
     "(which we revisit later)". Asides become commas or their own sentence.
     Parenthetical numbers after a claim, and a configuration in parentheses at
     the end of a caption, are not asides and stay.
-    The middle dot used as a separator is banned. That covers " · " in a
-    caption, legend, heading, or author line, `\textperiodcentered`, and
-    `$\cdot$` between words. Replace it with punctuation that names the
-    relationship. Use a phrase or trailing parentheses in a caption, "=" for
-    key-value pairs, "vs." or a slash for alternatives, a line break in a
-    diagram node, and a new column in a table when the two items are separate
-    data fields. The full table is in `references/wordlist.md`, next to the
-    em-dash note.
+    The middle dot as a separator (" · ", `\textperiodcentered`, or `$\cdot$`
+    between words) is banned, and the table next to the em-dash note in
+    `references/wordlist.md` gives its replacements.
 
 12. **Order information for the reader (heuristic).** These are tendencies of
-    reader expectation, not fixed rules. Use them when a sentence is hard to
-    follow.
+    reader expectation and admit exceptions. Use them when a sentence is hard
+    to follow.
     - Start a sentence with what the reader already has from the previous
       sentence. End it with the new point, because readers stress the end of
       a sentence.
@@ -266,7 +266,7 @@ Each rule has one example here. The reference files hold many more.
 13. **Tense, person, and typography follow the paper.** Use the present tense
     for the design, the method, the results, and what a figure shows ("we run
     each experiment at least three times"). The past tense fits one completed
-    observation, as in "we measured 7.7M promotions under Baseline X"
+    observation, as in "we measured 6.9M promotions under Baseline X"
     (one source). "We" is the authors, and the system is "it" or its name.
     Papers differ on unit spacing and on KB versus KiB. Follow the template
     and the forms the paper already uses, and make them consistent within the
@@ -276,32 +276,22 @@ Each rule has one example here. The reference files hold many more.
 
 ## Structural rules in brief
 
-- **Insight-first paragraphs.** The heading or first sentence is the claim,
-  and the numbers follow in parentheses. Every loss gets a mechanism, or the
-  text says the cause is unresolved. Where the rival wins is stated. "1:1
-  ratio." became "Placement quality, not sampling rate, separates the
-  systems." Make one claim per paragraph. State the thesis once instead of
-  re-deriving it in every section. Carry one concrete example through the
-  paper.
-- **Explain graphs instead of narrating them.** A recital of fifteen
-  normalized numbers with one explanatory clause narrates. Captions say what
-  is plotted, the units, and the legend keys in two or three lines. Results
-  live in the body.
-- **Sentences: one claim each.** A sentence over about 40 words is a prompt
-  to reread. Split it into setup, mechanism, and consequence when it carries
-  more than one claim. Leave it when its clauses make one claim.
 - **Contributions.** "We make three contributions:" ends the preceding
   paragraph. Each bullet is "We" plus a precise verb, with numbers inline, no
   bold slogan labels, and no section references.
 - **Abstract.** Problem, insight, motivated design, complementary mechanisms,
   and one results sentence against a named baseline, under 200 words, with no
   generic significance line.
-- **The conclusion argues and does not recap.** Each limitation takes one
-  sentence. End with a planned extension only when the authors have one. Do
-  not invent future work to close the sentence.
+- **The conclusion argues and does not recap.** Each limitation states its
+  scope and consequence, usually in one sentence. End with a planned
+  extension only when the authors have one. Do not invent future work to
+  close the sentence.
+- **Double-blind submissions.** Cite the authors' own prior work in the third
+  person, and leave out acknowledgements, grant numbers, and repository URLs.
 
-`references/structure.md` has the details, templates, and blueprints for the
-abstract, introduction, background, and related work.
+`references/structure.md` has the rules for paragraphs, captions, numbers,
+claims, evaluation, and the other section types, with templates and
+blueprints.
 
 ## Drafting procedure
 
@@ -329,35 +319,29 @@ For a section or paper with no text yet.
 
 1. **Read the whole section with its neighbors** before editing anything.
    Identify the question each paragraph answers and what the next paragraph
-   needs from it. Fix structural problems first (a missing premise, a cold
-   topic switch, a claim without a mechanism, a repeated caveat), then the
+   needs from it. Fix structural problems first (a missing premise, an
+   unexplained topic change, a claim without a mechanism, a repeated caveat), then the
    wording. Adding "therefore" cannot repair a missing premise. Reorder,
    merge, or cut instead.
 2. **Sentence pass** against `references/wordlist.md`. Check metaphor,
    slogans, scaffolding, negative parallelism, intensifiers, connectives,
    nominalizations, lab jargon, and openers.
-3. **Run the lint** with `scripts/prose-lint.sh -v path/to/*.tex`. Each hit
-   is a prompt to reread, not a verdict.
+3. **Run the lint** with `scripts/prose-lint.sh -v path/to/*.tex`. Script
+   paths here are relative to the skill directory. Each hit is a prompt to
+   reread, and the rules decide whether the text changes.
 4. **Preservation check.** Diff before and after. Every number, citation,
    label, ref, and figure and table environment survives unless the brief says
    otherwise. Every caveat survives. If a cut fact moves, name where it now
    lives.
 5. **Build and confirm the text reached the PDF.** Run
-   `scripts/check-render.py <doc-dir>` after every edit. It strips comments
-   and markup from the section sources and reports any run of four words
-   missing from the pdftotext output. A hit is a suspected loss to inspect
-   against the PDF, such as text commented out, swallowed by a macro, or lost
-   in a wrap or a join. Fix it before anything else. Page count, caption line
-   counts, undefined references, and 80-column wrapping come after this
-   check, never instead of it, because a page count alone misses a sentence
-   lost into a LaTeX comment.
-   The check is partial. It skips figure, table, tabular, and TikZ
-   environments, captions included, and fragments under four words. It finds
-   files only through `\input{...}` lines in `main.tex`, skips the z-,
-   macros, title, bib, and todo files, and does not follow `\include`,
-   conditional inputs, or nested inputs. Zero runs checked means the check was
-   inconclusive. Text an edit newly commented out shows up only in the diff
-   from step 4. Read captions and short sentences against the PDF by hand.
+   `scripts/check-render.py <doc-dir>` (relative to the skill directory)
+   after every edit. It reports runs of section text missing from the PDF,
+   such as text commented out, swallowed by a macro, or lost in a wrap. Fix
+   a hit before anything else. Page count and the other layout checks come
+   after this check and never replace it, because a page count alone misses
+   a sentence lost into a LaTeX comment. The script's docstring lists what
+   the check covers and skips. Zero runs checked means the check was
+   inconclusive. Read captions and short sentences against the PDF by hand.
 6. **Report** substantive changes separately from wording changes, and say what
    a prose edit cannot fix, such as a missing experiment or a positioning
    problem.
@@ -365,11 +349,13 @@ For a section or paper with no text yet.
 ## Hard constraints
 
 - Never drop a number, citation, or caveat to make text shorter. If space
-  forces a choice, cut evidence before cutting caveats.
+  forces a cut, cut a redundant example or float first and move its numbers
+  into the text. Remove evidence only when the brief authorizes cuts or the
+  authors approve the specific removal.
 - Never strengthen a claim by rewriting it. "determine" is not "predict", and
-  "rules determine" became "choices shape".
-- Never use a term before it is defined, and never let formal terms from the
-  design section leak into the abstract, introduction, or conclusion.
+  "rules determine" became "choices shape". New evidence can justify a
+  stronger claim in a separately reported revision.
+- Never use a term before it is defined.
 - Never delete LaTeX comments. Archive cut detail as a comment that points to
   the commit that held it. Never add a comment inside a paragraph, because a
   comment line between two sentences is one rewrap away from swallowing the
@@ -384,8 +370,11 @@ For a section or paper with no text yet.
   between a claim and its explanation (rule 11). Write `Figure~\ref{fig:x}a`,
   never `Figure 5[a]`.
 - Name machines by role, never by hostname, anywhere that reaches the PDF.
-- The acknowledgement reads "We used Claude Code and ChatGPT to assist with
-  code and writing. The work is otherwise the authors' own."
+- When the venue allows and AI tools were used, disclose them, naming only
+  the tools actually used. Leave acknowledgements out of a double-blind
+  submission. The authors' usual wording, adjusted to the tools used, is "We
+  used Claude Code and ChatGPT to assist with code and writing. The work is
+  otherwise the authors' own."
 
 ## Commit messages for polish commits
 
@@ -401,11 +390,14 @@ reintroduce them.
 Every file in the skill states rules, reasons, and examples with no source
 attribution. The repo is public, so paper names, venues, commit hashes,
 reviewer quotes, and labels standing in for them stay out. Use the "(one
-source)" and "(heuristic)" markers to say how strong a rule is.
+source)" and "(heuristic)" markers to say how strong a rule is. Examples are
+adapted from real revisions, with names and distinctive numbers changed.
 
 Agents imitate the prose of their instructions, so this file follows its own
-rules outside quoted examples. After a revision, lint the skill and run the
-lint's fixture test.
+rules outside quoted examples. After a revision, run the two commands below.
+Check instructional prose separately from quoted examples and code. Report
+retained exceptions that matter, and group recurring false positives by
+category.
 
 ```
 scripts/prose-lint.sh -c negpar,colon,semicolon,weasel,emdash SKILL.md references/*.md

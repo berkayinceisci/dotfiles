@@ -1,8 +1,10 @@
 # Transformation bank
 
-Before/after pairs taken verbatim from real revisions, grouped by the rule
-they illustrate, with LaTeX left as written. An after-form can still break a
-later rule, and the notes below the tables flag the known cases. When you
+Before/after pairs adapted from real revisions, with names and distinctive
+numbers changed, grouped by the rule they illustrate. LaTeX is left as
+written. An after-form shows the change for its rule and can still break
+another rule, so check an after-form against all the rules before copying it.
+Examples preserve technical meaning unless a note says otherwise. When you
 are unsure whether a sentence needs work, find the nearest row and compare.
 
 ## Metaphor to literal
@@ -32,7 +34,7 @@ are unsure whether a sentence needs work, find the nearest row and compare.
 | The \mycc compiler bridges high-level \mydsl functions and efficient execution on | The \mycc compiler lowers \mydsl functions into efficient, multi-target binaries for |
 | per-gap, per-component patchwork | per-gap, single-layer solutions |
 | beyond the reach of prior ISC frameworks | that prior ISC frameworks cannot express |
-| CXL-SSDs expose flash capacity through ordinary loads and stores | CXL-SSDs expand memory capacity with flash |
+| CXL-SSDs expose flash capacity through ordinary loads and stores | CXL-SSDs expand memory capacity with flash that the host reaches through ordinary loads and stores |
 | an approach that is tedious and error-prone. | The barrier limits not only development productivity but also achievable performance. |
 
 ## Slogans, headings, caption titles, run-in leads
@@ -57,9 +59,12 @@ are unsure whether a sentence needs work, find the nearest row and compare.
 | Where the crowd thins}{The shape of every diagnosis here. | {Schematic. The shape of an occupancy-limited path. |
 | \para{1:1 ratio.} | \para{Placement quality, not sampling rate, separates the systems.} |
 | Does the dynamic CAT policy beat a well-chosen static CAT split on top of live \sys? | deleted |
-| The key question is: \emph{which microarchitectural signals predict FG slowdown under multi-tenant tiering, and which of them can support an online OS policy?} | We ask which microarchitectural signals predict this slowdown and which can drive an online OS policy. |
+| The key question is: \emph{which microarchitectural signals predict FG slowdown under multi-tenant tiering, and which of them can support an online OS policy?} | We ask which microarchitectural signals predict this slowdown under multi-tenant tiering and which can drive an online OS policy. |
 | One objection is worth answering here, because the rest of the paper depends on the answer: no operator recovers performance by turning up an application's queue depth. True, and on a zoned drive nobody needs to. | Application writers can already supply enough work while zone placement restricts device occupancy. |
 | Takeaway: ... brings huge performance benefits (box) | deleted |
+| L1Lat/L2Lat/L3Lat are miss latencies; L3MLP is LLC-miss MLP (caption) | L1Lat/L2Lat/L3Lat: miss latencies; L3MLP: LLC-miss MLP |
+
+Caption legends may use "key: meaning" pairs, as in the L1Lat row (rule 11).
 
 ## Scaffolding, roadmaps, restating topic sentences, meta-commentary
 
@@ -100,17 +105,17 @@ are unsure whether a sentence needs work, find the nearest row and compare.
 
 | before | after |
 |-|-|
-| We claim observed mechanisms on these hosts, not a predictor: no held-out prediction test was run. | We claim observed mechanisms on these hosts; no held-out prediction test was run, so nothing here is a predictor. |
-| This is measured attenuation, not immunity: | This is measured attenuation when ... itself; it does not establish immunity, because |
+| We claim observed mechanisms on these hosts, not a predictor: no held-out prediction test was run. | We claim observed mechanisms on these hosts. No held-out prediction test was run, so nothing here is a predictor. |
+| This is measured attenuation, not immunity: | This is measured attenuation when ... itself. It does not establish immunity, because |
 | a second outcome, not a trade | a second outcome, and no automatic trade |
-| What removing walks is worth is a fit, not a prediction. Over 140 Redis cells | What removing walks is worth is a fit over 140 Redis cells |
+| What removing walks is worth is a fit, not a prediction. Over 140 Redis cells | What removing walks is worth is a fit over 140 Redis cells ..., and we make no prediction from it |
 | The cliffs come from longer allocator paths rather than from misses | ... paths, not from misses |
 | tcmalloc refers to this allocator rather than gperftools | tcmalloc means this allocator, not gperftools |
 | A policy can also shift cost between channels rather than changing only one of them. | A policy can also move cost between channels. |
 | the gap is a witness, not an oracle, and it does not say which policy or why | the gap witnesses that fact without naming the policy behind it |
 | What is new is the combination | Our contribution is the combination |
 | so its lower BG cost comes from sacrificing FG protection, not from a better allocation. | so its lower BG cost comes from sacrificing FG protection. |
-| use established host-side techniques as \emph{probes} of different boundaries rather than propose a new prefetcher | use established host-side techniques to perturb different boundaries; we propose no new prefetcher |
+| use established host-side techniques as \emph{probes} of different boundaries rather than propose a new prefetcher | use established host-side techniques to perturb different boundaries. We propose no new prefetcher |
 | The gate is a follow-up probe, not a derived policy | The gate is a follow-up experiment, not a derived policy |
 | What none of this prior work does is measure one host change at all three boundaries at once | None of the work above reports one host change at the CPU, link, and controller boundaries together |
 | Nor is it simply insufficient queue depth. | The limit is not insufficient queue depth. |
@@ -122,7 +127,7 @@ are unsure whether a sentence needs work, find the nearest row and compare.
 |-|-|
 | The central challenge is therefore | The challenge is therefore |
 | is explicitly tier-dependent. At a 15/5 way split | is tier-dependent: at a 15/5 split |
-| compared to just 6.1\% on local DRAM. Preventing an eviction is vastly more valuable when | but 6.1\% on local DRAM, because preventing an eviction matters more when |
+| compared to just 5.8\% on local DRAM. Preventing an eviction is vastly more valuable when | but 5.8\% on local DRAM, because preventing an eviction matters more when |
 | allowing its criticality signals to accurately price the misses | so its criticality signals price the misses |
 | Way allocation is especially important under tiered memory, because | Way allocation matters under tiered memory because |
 | sufficiently cache-elastic to exploit released ways | able to exploit released ways |
@@ -137,7 +142,7 @@ are unsure whether a sentence needs work, find the nearest row and compare.
 | can also be easily extended to alternative scheduling policies | can be extended to priority-based or QoS-aware policies. |
 | To connect the host and device seamlessly, | To unify I/O handling with computation scheduling, |
 | \sys therefore avoids ... synchronization by design. | \sys needs no ... synchronization. |
-| We can observe that Host has stable saturated PCIe bandwidth and frequently stalled computation. | Host has saturated PCIe bandwidth and frequent compute stalls. |
+| We can observe that Host has stable saturated PCIe bandwidth and frequently stalled computation. | Host has stable, saturated PCIe bandwidth and frequent compute stalls. |
 
 In the tier-dependent row, rule 11 would replace the colon with a sentence
 break after "tier-dependent".
@@ -150,7 +155,7 @@ break after "tier-dependent".
 | Since \ts{cc-urand} runs fastest without LLC partitioning, our ... | \ts{cc-urand} is fastest unpartitioned, so our ... |
 | Because each covers only one stage of the request lifetime, tiered-memory systems must | Each covers only one stage of the request lifetime, so tiered-memory systems must |
 | While CAT is a standard partitioning actuator, its necessity | CAT is a standard actuator, but its necessity |
-| ($r=-0.71$ to $-0.92$). Thus, pooled MLP reflects | ($r=-0.71$ to $-0.92$), so pooled MLP reflects |
+| ($r=-0.68$ to $-0.89$). Thus, pooled MLP reflects | ($r=-0.68$ to $-0.89$), so pooled MLP reflects |
 | Consequently, page migration alone cannot distinguish whether | Migration alone therefore cannot tell whether |
 | Under colocation, however, these observations become interleaved across workloads (...), making the per-workload metric no longer directly observable. | Under colocation those observations interleave across workloads (...), and the per-workload metric is no longer directly observable. |
 | L2Lat interprets average L2-miss latency, which is ambiguous because low latency can indicate either | L2Lat reads average L2-miss latency, which is ambiguous: low latency can mean |
@@ -174,13 +179,12 @@ punctuation is not a model.
 | The state left behind is the cache's contents, and the payer is the allocator's own call path: | The allocator call path then pays for the cache contents through |
 | the allocation call that happens to fire the walk, together with every request queued behind it | the allocation call that fires the walk pays it, along with every request queued behind that call |
 | The walk is most of that loss | The heap walk accounts for most of the loss |
-| sys takes 17.6 M minor faults | sys incurs 17.6 M minor faults |
-| disabling jemalloc's decay takes elapsed time from 15.2 to 2.70 s | disabling jemalloc's decay cuts elapsed time from |
+| sys takes 16.3 M minor faults | sys incurs 16.3 M minor faults |
+| disabling jemalloc's decay takes elapsed time from 14.8 to 2.55 s | disabling jemalloc's decay cuts elapsed time from |
 | the pool has no per-class reservation: | The shared pool reserves no bytes per class: |
 | This affine model allows an operator to size | An operator can therefore size |
 | Low L2 latency is misread as permission to release | It misreads low L2 latency as permission to release |
 | Intel CAT controls LLC residency by partitioning cache capacity | Intel CAT partitions cache capacity |
-| only if FG throughput remains stable. | only if FG throughput holds. |
 | Repeated use must repay these preparation costs. | Reordering should save more runtime than it takes. |
 | How much progress the CPU can sustain depends on | How quickly the CPU can retire instructions depends on |
 | can help the CPU make progress | can reduce the time the CPU spends waiting for data |
@@ -191,8 +195,8 @@ punctuation is not a model.
 | the LoC value is measured from a rewrite of the same workload | we rewrite the same workload ... and count its application-side lines of code. |
 | \myrt is integrated directly into FEMU firmware execution threads. | \myrt runs in FEMU firmware execution threads |
 | \sys enables end-to-end optimization of in-storage workflows | \sys optimizes in-storage workflows end to end |
-| developers invoke it via \sys.accel(...), provide a code emitter in \mycc to lower the call, and register a dispatcher in \myrt. | a \sys.accel("xpu", params) call in \mydsl, a code emitter in \mycc, and a dispatcher in \myrt. |
-| The count-selected configuration finishes 15.2--16.1\% sooner in every block using | Count selection is 15.2--16.1\% faster in every block with |
+| developers invoke it via \sys.accel(...), provide a code emitter in \mycc to lower the call, and register a dispatcher in \myrt. | a \sys.accel("dev", params) call in \mydsl, a code emitter in \mycc, and a dispatcher in \myrt. |
+| The count-selected configuration finishes 14.7--15.9\% sooner in every block using | Count selection takes 14.7--15.9\% less time in every block with |
 | so policy activation and between-run device state are not fully separated | leaving policy activation and between-run device state confounded |
 | the counter a practitioner would reach for first | the event a practitioner reaches for first |
 
@@ -208,15 +212,14 @@ punctuation is not a model.
 | Lookahead reads the identifier some edges ahead and requests the value early. | The lookahead reads the identifier of a neighbor several edges further along the list and requests that neighbor's value before the loop reaches it. |
 | so elapsed time alone does not fully describe a policy's cost. | so traversal time alone does not show what a policy costs. |
 | The policy must create enough lead time to hide waiting | The policy must issue each request early enough that the data arrive before the program needs them |
-| The lead time a hardware prefetcher can create is bounded by what it sees in the address stream; the backend latency is not. | A hardware prefetcher ... runs only a few accesses ahead of the program, so its request goes out a few hundred nanoseconds before the data are needed. That head start hides much of a cached line's 840 ns but almost none of a 15 to 30 us flash fill |
+| The lead time a hardware prefetcher can create is bounded by what it sees in the address stream; the backend latency is not. | A hardware prefetcher ... runs only a few accesses ahead of the program, so its request goes out a few hundred nanoseconds before the data are needed. That head start hides much of a cached line's 790 ns but almost none of a 15 to 30 us flash fill |
 | eight workers | eight threads |
 | intervention | optimization |
 | Channel A / Channel B / Channel C | allocator execution / kernel memory management / application memory access |
 | cell | allocator--workload combination |
-| matches local at $\sim$2.9\,GB/s | matches local at 2.9\,GB/s |
+| matches local at $\sim$2.7\,GB/s | matches local at 2.7\,GB/s |
 | holds full-rate-class hot-set residency | reaches nearly the same hot-set residency |
 | every measured second contains churn. | the cell measures only the convergence transient. |
-| L1Lat/L2Lat/L3Lat are miss latencies; L3MLP is LLC-miss MLP (caption) | L1Lat/L2Lat/L3Lat: miss latencies; L3MLP: LLC-miss MLP |
 | Top-down accounting assigns pipeline slots to retirement, speculation, frontend, and backend categories. | Top-down analysis classifies pipeline slots, or opportunities to process instructions, by useful retirement, speculation, and frontend or backend limits. |
 | A hit returns the requested 64\,B line. A miss fetches a 4\,KiB block from the backend, installs it in DRAM | A hit supplies the requested 64\,B cache line. A miss reads a 4\,KiB block from the SSD, installs it in the device cache |
 | does not guarantee identical numerical progress. | does not guarantee that PageRank produces equally accurate scores. |
@@ -224,39 +227,46 @@ punctuation is not a model.
 | "(e.g.," | "(\eg," |
 
 In the hardware-prefetcher row, the range rule would write "15--30 us" in
-place of "15 to 30 us".
+place of "15 to 30 us". The consistency row is a factual correction. The
+after-form names the ordering guarantee the runtime enforces, so do not
+copy it as a wording change.
 
 ## Numbers
 
 | before | after |
 |-|-|
-| 0.0000152 under tc | essentially zero under tc |
-| together 0.012\% of allocations | about one allocation in 8,000 |
-| Most application configurations have several competitive allocator choices, but some suffer large losses. | Allocator choice often leaves several competitive options: 372 of 382 application points have at least two allocators within 5\% |
+| 0.0000171 under tc | essentially zero under tc |
+| together 0.011\% of allocations | about one allocation in 9,000 |
+| Most application configurations have several competitive allocator choices, but some suffer large losses. | Allocator choice often leaves several competitive options: 361 of 374 application points have at least two allocators within 5\%. Some configurations still suffer large losses. |
 | je holds 98\% on 644 | je's coverage at peak anonymous memory on 644 is 98\% |
-| reading half again as much from flash | reading 47.5--49.8\% more from flash |
-| An intervention can remove 92.1\% of demand misses and leave 95.9\% of link traffic | Gather lookahead removes 92.1\% of PageRank's demand misses and leaves 95.9\% of its link traffic. |
-| the graph read is served 94.6\% from the backend | the graph read's NAND-read bytes are 94.6\% of its CXL-read bytes |
+| reading half again as much from flash | reading 46.1--48.9\% more from flash |
+| An intervention can remove 91.4\% of demand misses and leave 95.2\% of link traffic | Gather lookahead removes 91.4\% of PageRank's demand misses and leaves 95.2\% of its link traffic. |
+| the graph read is served 93.8\% from the backend | the graph read's NAND-read bytes are 93.8\% of its CXL-read bytes |
 | A quarter run within 8\% of DRAM time | A quarter of the runs take at most 8\% longer than on local DRAM |
-| merging \emph{costs} bandwidth ($-$9\% RDMA, $-$24\% TCP) | disabling it \emph{raises} bandwidth by 10\% on RDMA and 31\% on TCP |
+| merging \emph{costs} bandwidth ($-$8\% RDMA, $-$22\% TCP) | disabling it \emph{raises} bandwidth by 9\% on RDMA and 28\% on TCP |
 | holds fourteen times less at the device | holds one-fourteenth as much |
-| lands anywhere from 4.3\,ms to 340\,ms p99 across trials, while | spans 4.3--340\,ms p99 across trials; |
+| lands anywhere from 4.1\,ms to 310\,ms p99 across trials, while | spans 4.1--310\,ms p99 across trials; |
 | Medians of three runs. / three-run means (per caption) | Medians. / means, with one Method sentence on repetition |
-| Each point is one colocation experiment. $r = +0.91$ (local) and $r = +0.96$ (remote). | Each point represents one colocation experiment, grouped by memory placement. |
-| all systems degrade, but the weighted-MLP policy degrades gracefully. On bc\_urand, the weighted-MLP policy drops from 0.86 to 0.83 while Baseline Z drops from 0.65 to 0.60 and Baseline X from 0.68 to 0.68. | Baseline X sits at 68\% on \texttt{bc\_urand} at \emph{both} ratios, which signals the opposite problem: it never converted the larger 1:1 budget into performance in the first place. |
-| delivering 4.2x geometric-mean speedup and up to 16.1x; it is 1.6x faster in geometric mean than the strongest restricted prior-derived configuration per workload | speedups of 4.2x over host baselines and 1.6x over the strongest prior system, on average. |
+| Each point is one colocation experiment. $r = +0.89$ (local) and $r = +0.94$ (remote). | Each point represents one colocation experiment, grouped by memory placement. |
+| all systems degrade, but the weighted-MLP policy degrades gracefully. On bc\_urand, the weighted-MLP policy drops from 0.86 to 0.83 while Baseline Z drops from 0.65 to 0.60 and Baseline X from 0.68 to 0.68. | On \texttt{bc\_urand}, the weighted-MLP policy drops from 0.86 to 0.83 and Baseline Z from 0.65 to 0.60. Baseline X has the opposite problem. It stays at 0.68 at \emph{both} ratios, so it never converted the larger 1:1 budget into performance in the first place. |
+| delivering 3.8x geometric-mean speedup and up to 14.6x; it is 1.7x faster in geometric mean than the strongest restricted prior-derived configuration per workload | a 3.8x geometric-mean speedup over the host baseline and 1.7x over the evaluated restricted baseline. |
 | (tens of microseconds per invocation) | (microseconds per invocation) |
 | 4\,GB | 4\,GiB |
 
-In the 4.2x row, the after-form shows the headline shape for an abstract. The
-evaluation should still give "up to 16.1x", the geometric-mean qualifier, and
-the per-workload restricted baseline (rules 9 and 10).
+In the "tens of microseconds" row, the after-form is a factual correction. The measured cost was microseconds, and the text now says so.
+
+In the 3.8x row, the after-form is the headline shape for an abstract. It
+keeps the statistic and names each baseline as evaluated. The evaluation
+section also gives "up to 14.6x" and defines the restricted baseline per
+workload. In the 0.0000171 row, the after-form is acceptable only when the
+text states the scale or criterion against which the value is negligible.
+Otherwise keep the number (rule 9).
 
 ## Claims bounded to evidence
 
 | before | after |
 |-|-|
-| the measured 271\,\us consists of three fabric writes | is consistent with three fabric writes ... the raw trace behind this decomposition was not retained, so we treat it as an illustration |
+| the measured 248\,\us consists of three fabric writes | is consistent with three fabric writes ... the raw trace behind this decomposition was not retained, so we treat it as an illustration |
 | tracing its assignments shows that this workload's data files are labeled warm | The observed behavior is consistent with ... We infer that placement from the device-side occupancy |
 | (the above, once the trace existed) | An eBPF trace of F2FS's write-hint assignments confirms it |
 | the latency-bound workloads are explained without them | can be explained without them |
@@ -266,6 +276,6 @@ the per-workload restricted baseline (rules 9 and 10).
 | 12-line write-intensive limitation ("These are well understood: small updates can be buffered...") | Write-intensive workloads would benefit from write buffering and coalescing, both planned extensions. |
 | Our key insight is that a workload property determines whether a policy's cost ... outweighs its benefit. | A policy's cost is charged in one of three domains: per call, per page, or per access. |
 | In this paper, we present a differential cross-layer approach to causal diagnosis | We present a cross-layer method for causal diagnosis: |
-| Returning freed pages ... is normally understood as a trade: give back memory, pay a little time. | Memory allocation is part of the datacenter tax ... 22 to 27\% of fleet cycles |
+| Returning freed pages ... is normally understood as a trade: give back memory, pay a little time. | Memory allocation is part of the datacenter tax ... 20--25\% of fleet cycles |
 | The writeback probes expose that residual dependency. | Page turnover explains the dependence on value size. Appends share a 4\,KB page until it fills; |
 | \item \textbf{A phenomenon.} Disaggregation exposes latent serialization | \item We show that disaggregation exposes ... (later: a characterization of occupancy, delivery, and dependency limits) |

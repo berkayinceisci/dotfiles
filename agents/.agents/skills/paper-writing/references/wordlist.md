@@ -17,6 +17,9 @@ literal quantity.
 
 ## 1. Metaphor nouns and verbs (replace with the literal quantity or mechanism)
 
+These entries apply to figurative uses. A literal use or an established term
+stays, as in wall-clock time, a PCIe bridge, or a price in a cost model.
+
 | banned | replacement |
 |-|-|
 | wall | throughput limit, delivery limit |
@@ -36,7 +39,6 @@ literal quantity.
 | beyond the reach of | that prior systems cannot express |
 | expose (capacity) | serve, expand |
 | half again as much | the exact percent |
-| finishes sooner | runs faster |
 | quietly, silently (converts, contributing) | drop the adverb |
 
 ## 2. Intensifiers and hedge adverbs (delete; occasionally replace with a count)
@@ -45,13 +47,13 @@ actually, exactly, genuinely, merely, essentially,
 precisely, quietly, simply, nevertheless, more importantly, vastly, just,
 explicitly, especially, accurately, completely, massively, fundamentally, easily,
 seamlessly, by design, crucially, significantly, clearly,
-obviously, central (the central challenge), critical (critical insights),
+obviously, notably, really, truly, highly (highly effective), central (the central challenge), critical (critical insights),
 dimensionless, additional (when it adds nothing), huge, tiny, remarkably,
 surprisingly, interestingly, substantially, relatively, extremely, quite, very,
 fairly, mostly, largely, many, various, several, few, vast, excellent.
 
 The last fourteen are a standard weasel-word list, which the lint script
-checks. "many", "several", and "most" become counts, as in "372 of 382
+checks. "many", "several", and "most" become counts, as in "361 of 374
 application points have at least two allocators within 5%".
 
 Examples: "It is especially effective for fs_mark" became "It suits fs_mark".
@@ -61,6 +63,10 @@ priority-based or QoS-aware policies".
 
 ## 3. Connectives and sentence openers
 
+First identify the relationship a connective carries. Change or drop it
+only when that relationship stays explicit. "Since" and "while" stay when
+they mean time or simultaneity.
+
 | pattern | replacement |
 |-|-|
 | Thus, | ", so" joining the previous sentence |
@@ -68,25 +74,19 @@ priority-based or QoS-aware policies".
 | However, | drop, or ", but" |
 | Since X, Y / Because X, Y | X, so Y |
 | While X, Y (contrast) | X, but Y |
-| In particular, | drop |
+| In particular, / Here, (before a definition) | drop |
 | Together, / Overall, / In sum / Moreover / Conversely / Note that | drop |
-| That is / which is why / In other words | drop or colon |
-| Here, "memory-bound" means | "memory-bound" means |
-| That number is misleading, though. | That number is misleading. |
+| That is / which is why / In other words | drop, or ", so" |
 | Nor is it simply X. (dangling after a cut) | The limit is not X. |
 | In this paper, we present | We present |
-| This paper makes three contributions: | We make three contributions: |
 | Our key insight is that | state the insight as a declarative sentence |
 | The key question is: *italic question?* | We ask which ... and which ... |
 | Crucially, Figure N shows that X | X (Figure N). |
 | We can observe that X | X |
 | Table N shows that these dimensions are fragmented | shows these dimensions fragmented |
-| More strikingly, across three independent blocks, | drop |
-| The exception is informative. / It can. / They establish the result that matters here | delete |
 | Two terms recur in the survey statistics. An item is | An item is |
-| Two responses follow. (transition stub) | delete |
-| Our evaluation aims to answer the following questions: itemize | Our evaluation asks four questions: whether ... |
-| After compilation, the system performs a series of coordinated steps to set up and launch offloading, as illustrated in Fig. | As illustrated in Fig., the compiler produces |
+
+More opener and scaffolding examples are in transformations.md.
 
 Do not add em dashes. When editing, convert existing ones to commas, ", so",
 or a sentence break. Some papers removed all of them and others about half.
@@ -117,34 +117,31 @@ used as a tic, "X instead of Y" used as a reflex, and "is not a Y, it is a Z".
 
 | before | after |
 |-|-|
-| We claim observed mechanisms on these hosts, not a predictor: no held-out prediction test was run. | We claim observed mechanisms on these hosts; no held-out prediction test was run, so nothing here is a predictor. |
-| This is measured attenuation, not immunity: | This is measured attenuation when ...; it does not establish immunity, because |
-| What removing walks is worth is a fit, not a prediction. Over 140 Redis cells | What removing walks is worth is a fit over 140 Redis cells |
-| the gap is a witness, not an oracle, and it does not say which policy or why | the gap witnesses that fact without naming the policy behind it |
-| so its lower BG cost comes from sacrificing FG protection, not from a better allocation. | so its lower BG cost comes from sacrificing FG protection. |
-| use established techniques as probes rather than propose a new prefetcher | use established techniques to perturb different boundaries; we propose no new prefetcher |
-| tcmalloc refers to this allocator rather than gperftools | tcmalloc means this allocator, not gperftools |
+| This is measured attenuation, not immunity: | This is measured attenuation when .... It does not establish immunity, because |
+| use established techniques as probes rather than propose a new prefetcher | use established techniques to perturb different boundaries. We propose no new prefetcher |
 | This is Little's law, and we claim no novelty for it. | deleted |
 | We claim no new technique (three times in the intro) | once, at the experiment and in the limits |
 
-Allowed once per paper as a signature line ("a witness, not an oracle").
+More examples are in the negative-parallelism group of transformations.md.
 
 ### 4a. Cleft reveals and matched openers (heuristic)
 
 A cleft such as "What fails is the validation", "The reason is that", or "It
 is the lock that" delays the point to set up a reveal. It belongs to the same
 family as the ", not X" contrast. A pair of adjacent bullets or sentences
-that open with the same words repeats a shape without adding information.
-Both pass the deletion test only when the contrast is itself the fact.
-Holding a lock versus holding the invariant is content. "because it is
-simpler, not because it is needed" adds nothing.
+that open with the same words can repeat a shape without adding information.
+Keep a contrast or a parallel form when it distinguishes correctness,
+purpose, or comparable cases. Holding a lock versus holding the invariant is
+content. "because it is simpler, not because it is needed" poses as a
+contrast, yet its second half carries a fact. The fix keeps the fact in its
+own sentence and drops the pose.
 
 | before | after |
 |-|-|
-| Fairness of the locks doesn't help because A is never stuck waiting. What fails is the validation. | Fairness of the locks does not help because A is never stuck waiting; the validation fails. |
+| Fairness of the locks doesn't help because A is never stuck waiting. What fails is the validation. | Fairness of the locks does not help because A is never stuck waiting. The validation fails. |
 | The reason is that pred may be unlinked between the read and the lock. | pred may be unlinked between the read and the lock. |
-| because it's simpler, not because it's needed | for simplicity; the lock is not required for correctness |
-| contains() would not be wait-free anymore. / contains() would not be read-only anymore. | contains() would lose both wait-freedom and its read-only property. (or keep both bullets and vary the opener) |
+| because it's simpler, not because it's needed | for simplicity. The lock is not required for correctness. |
+| contains() would not be wait-free anymore. / contains() would not be read-only anymore. | contains() would lose both wait-freedom and its read-only property. (or keep both bullets when the reader compares the two properties) |
 
 Keep: "only guarantees that A gets the lock, not that pred is still in the
 list" (the negated half is the mistake the reader would make).
@@ -189,7 +186,6 @@ substitution into an unrelated paper.
 | stall-based ranking, criticality | ranks pages by how long the CPU waits on them |
 | elapsed time / runtime / traversal time (three names for the primary metric) | traversal time, defined once in Method as the wall-clock time of one kernel invocation |
 | 15 to 30 us, regions of 8 to 64 GiB, one to sixteen threads (a range written with "to") | 15--30 us, 8--64 GiB, 1--16 threads; "from 5.6 to 13.2" only for a change along an axis |
-| placement of "only" | Prefer before the main verb, and move it there during editing unless that changes the intended meaning or introduces ambiguity. |
 | lead time (prefetching-literature term, undefined) | "issue the request early enough that the data arrive before the program needs them"; "requests issued too late" |
 | on/off/on triples (protocol name in a caption, undefined) | Drop it from the caption. If the drift bound matters, say "runs with the prefetchers on, off and on again in one session" in the body. |
 | annotation (for the primitive) | primitive |
@@ -213,9 +209,9 @@ expand it again later (one source). A second "A computational storage device
 | novel, key insight, what is new is | Our contribution is |
 | differential approach | method |
 | demonstrates, establishes, shows (evidence narrower than the claim, such as one run of an uncontrolled comparison) | is consistent with, suggests, or narrow the claim to what was measured |
-| predict (from a fit) | determine; "choices shape" |
+| predict (from a fit) | fits, tracks |
 | Host runtime increases with cores because aggregate PCIe demand grows (unverified) | deleted |
-| 14x estimate nobody can locate in a figure | deleted |
+| 14x estimate nobody can locate in a figure | flag it for the authors and remove it only with their approval |
 | Together, these results demonstrate that X and Y are essential to unlocking the full performance | deleted |
 | Takeaway: X brings huge performance benefits (box) | deleted |
 | the substrate differs fundamentally: those compilers | But those compilers |
